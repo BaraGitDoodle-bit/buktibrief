@@ -1,0 +1,5 @@
+# Core BuktiBrief runs on the Python 3.10+ standard library only.
+# Optional, for Future AGI tracing + hosted evals (activate via FI_API_KEY):
+# fi-instrumentation-otel
+# traceai-openai
+# ai-evaluation
