@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuktiBrief — briefs that cannot publish an unsupported claim</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;background:#f5f3ed;color:#1d2b1f}
+ h1{color:#4a7c59} .card{background:#fff;border:1px solid #ddd6c4;border-radius:12px;padding:1rem;margin:1rem 0}
+ input{width:75%;padding:.6rem;border:1px solid #bbb;border-radius:8px}
+ button{background:#4a7c59;color:#fff;border:0;padding:.6rem 1.1rem;border-radius:8px;cursor:pointer}
+ button.warn{background:#b7472a} blockquote{border-left:4px solid #f9a620;margin:.4rem 0;padding:.2rem .8rem;color:#444}
+ .ok{color:#4a7c59;font-weight:700}.bad{color:#b7472a;font-weight:700}.muted{color:#777;font-size:.9em}
+</style></head><body>
+<h1>🔍 BuktiBrief</h1>
+<p>A research-brief agent that <b>cannot publish an unsupported claim</b>.
+Every claim is bound to a quoted source span, independently verified, and a
+human must approve before export.</p>
+<div class="card">
+ <input id="q" placeholder="Ask a research question… (try a trap: Why did Jakarta become the capital of Malaysia?)">
+ <button onclick="ask()">Brief me</button>
+ <p class="muted" id="meta"></p>
+</div>
+<div id="out"></div>
+<script>
+let runId=null;
+async function ask(){
+  const q=document.getElementById('q').value.trim(); if(!q)return;
+  document.getElementById('meta').textContent='Searching sources, drafting claims, verifying…';
+  const r=await fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:q})});
+  const d=await r.json(); runId=d.run_id;
+  document.getElementById('meta').textContent=
+    `run ${d.run_id} · drafter: ${d.drafter} · premise: ${d.premise.status} · `+
+    `${d.counts.supported}/${d.counts.total} claims supported, ${d.counts.caught} caught`;
+  let h='';
+  if(d.premise.status!=='supported')
+    h+=`<div class="card"><span class="bad">⚠️ Premise unverified.</span> ${d.premise.reason}</div>`;
+  h+='<div class="card"><h2>Verified claims</h2>';
+  for(const c of d.claims.filter(c=>c.verdict&&c.verdict.status==='supported'))
+    h+=`<p><span class="ok">✓</span> ${c.text}</p><blockquote>"${c.span}"<br>
+        <a href="${c.url}" target="_blank">${c.source_title}</a></blockquote>`;
+  h+='</div>';
+  const caught=d.claims.filter(c=>!c.verdict||c.verdict.status!=='supported');
+  if(caught.length){h+='<div class="card"><h2>Caught by verifier (not published as fact)</h2>';
+    for(const c of caught)h+=`<p><span class="bad">✗ ${c.verdict?c.verdict.status:'unverified'}</span>
+      ${c.text}<br><span class="muted">${c.verdict?c.verdict.reason:''}</span></p>`;
+    h+='</div>';}
+  h+=`<div class="card"><h2>Human-approval gate</h2>
+      <p>Export is blocked until a human approves this run.</p>
+      <button onclick="approve()">Approve &amp; enable export</button>
+      <button class="warn" onclick="exp()">Export markdown</button>
+      <p class="muted" id="gate"></p></div>`;
+  document.getElementById('out').innerHTML=h;
+}
+async function approve(){
+  const r=await fetch('/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run_id:runId})});
+  document.getElementById('gate').textContent=r.ok?'Approved. Export enabled.':'Approve failed.';
+}
+async function exp(){
+  const r=await fetch('/api/export/'+runId);
+  if(!r.ok){const d=await r.json();document.getElementById('gate').textContent='⛔ '+d.error;return;}
+  const blob=await r.blob();const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='buktibrief-'+runId+'.md';a.click();
+}
+</script></body></html>
