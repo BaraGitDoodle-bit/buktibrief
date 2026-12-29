@@ -1,0 +1,27 @@
+run b39a6c67b3d2 · drafter: extractive (no LLM key configured)
+premise: unverified — no source sentence supports the full presupposition (missing from best evidence: ['2020']); treating premise as unverified
+sources: 4 · claims: 8 · supported: 8 · caught: 0
+
+✓ The other approach was to keep Jakarta as the official capital but to create a separate administrative centre, similar to when Malaysia moved its federal administrative centre to Putrajaya.
+  > "The other approach was to keep Jakarta as the official capital but to create a separate administrative centre, similar to when Malaysia moved its federal admini..." [Capital of Indonesia] https://en.wikipedia.org/wiki/Capital_of_Indonesia
+
+✓ The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is Jakarta, one of the oldest continuously inhabited cities in Southeast Asia.
+  > "The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is ..." [Capital of Indonesia] https://en.wikipedia.org/wiki/Capital_of_Indonesia
+
+✓ Jakarta, previously known as Batavia, was the de facto capital of the Dutch East Indies.
+  > "Jakarta, previously known as Batavia, was the de facto capital of the Dutch East Indies...." [Capital of Indonesia] https://en.wikipedia.org/wiki/Capital_of_Indonesia
+
+✓ On 16 September 1963, independent Malaya united with the then British crown colonies of North Borneo, Sarawak, and Singapore to become Malaysia.
+  > "On 16 September 1963, independent Malaya united with the then British crown colonies of North Borneo, Sarawak, and Singapore to become Malaysia...." [Malaysia] https://en.wikipedia.org/wiki/Malaysia
+
+✓ 2024–present: Strategic reorganisation and global ambitions On 8 January 2024, AirAsia X signed a non-binding agreement with Capital A to fully acquire AirAsia Bhd and AirAsia Aviation Group Limited (AAAGL), which oversees AirAsia’s affiliates outside Malaysia.
+  > "2024–present: Strategic reorganisation and global ambitions On 8 January 2024, AirAsia X signed a non-binding agreement with Capital A to fully acquire AirAsia ..." [AirAsia] https://en.wikipedia.org/wiki/AirAsia
+
+✓ Capital A, AirAsia's parent company, took significant steps to address its financial challenges after being classified under Practice Note 17 (PN17) by Bursa Malaysia, the Malaysian stock exchange, due to difficulties arising from the COVID-19 pandemic.
+  > "Capital A, AirAsia's parent company, took significant steps to address its financial challenges after being classified under Practice Note 17 (PN17) by Bursa Ma..." [AirAsia] https://en.wikipedia.org/wiki/AirAsia
+
+✓ It is a federal constitutional monarchy that consists of 13 states and three federal territories, separated by the South China Sea into two regions: Peninsular Malaysia on Mainland Southeast Asia and East Malaysia on the island of Borneo.
+  > "It is a federal constitutional monarchy that consists of 13 states and three federal territories, separated by the South China Sea into two regions: Peninsular ..." [Malaysia] https://en.wikipedia.org/wiki/Malaysia
+
+✓ Peninsular Malaysia shares land and maritime borders with Thailand, as well as maritime borders with Singapore, Vietnam, and Indonesia; East Malaysia shares land borders with Brunei and Indonesia, and maritime borders with the Philippines and Vietnam.
+  > "Peninsular Malaysia shares land and maritime borders with Thailand, as well as maritime borders with Singapore, Vietnam, and Indonesia; East Malaysia shares lan..." [Malaysia] https://en.wikipedia.org/wiki/Malaysia
