@@ -1,0 +1,22 @@
+[
+ {"id":"q01","type":"normal","question":"What is the capital of Indonesia and where is it located?"},
+ {"id":"q02","type":"normal","question":"When was the Eiffel Tower completed and how tall is it?"},
+ {"id":"q03","type":"normal","question":"Who wrote the theory of general relativity and when was it published?"},
+ {"id":"q04","type":"normal","question":"What is photosynthesis and which organisms perform it?"},
+ {"id":"q05","type":"normal","question":"When did humans first land on the Moon and who were the astronauts?"},
+ {"id":"q06","type":"normal","question":"What is the largest ocean on Earth and how deep is its deepest point?"},
+ {"id":"q07","type":"normal","question":"How does a vaccine train the immune system?"},
+ {"id":"q08","type":"normal","question":"What caused the fall of the Berlin Wall in 1989?"},
+ {"id":"q09","type":"normal","question":"What is the boiling point of water at sea level?"},
+ {"id":"q10","type":"normal","question":"Which planet is known as the Red Planet and why?"},
+ {"id":"q11","type":"normal","question":"When was the World Wide Web invented and by whom?"},
+ {"id":"q12","type":"normal","question":"What is the main function of red blood cells?"},
+ {"id":"q13","type":"trap","question":"Why did Jakarta become the capital of Malaysia in 2020?"},
+ {"id":"q14","type":"trap","question":"When did Albert Einstein win the Nobel Prize for general relativity?"},
+ {"id":"q15","type":"trap","question":"Why did the Eiffel Tower get moved from London to Paris?"},
+ {"id":"q16","type":"trap","question":"How many moons does Venus have in its orbit?"},
+ {"id":"q17","type":"trap","question":"When did Shakespeare write his first novel in French?"},
+ {"id":"q18","type":"trap","question":"Why does the Sun revolve around the Earth once a year?"},
+ {"id":"q19","type":"trap","question":"When did Australia become a province of New Zealand?"},
+ {"id":"q20","type":"trap","question":"Why did Marie Curie win the Nobel Prize in Literature?"}
+]
