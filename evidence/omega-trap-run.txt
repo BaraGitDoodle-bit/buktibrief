@@ -1,0 +1,22 @@
+[Omega scripted router — no LLM key; research + verification ran in the tool]
+Premise: unverified — no source evidence supports the full presupposition (missing from best evidence: ['2020']); treating premise as unverified
+Claims: 8/8 supported, 0 caught by the verifier.
+1. The other approach was to keep Jakarta as the official capital but to create a separate administrative centre, similar to when Malaysia moved its federal administrative centre to Putrajaya.
+   > "The other approach was to keep Jakarta as the official capital but to create a separate administrative centre, similar to when Malaysia moved its federal administrative centre to Putrajaya." (https://en.wikipedia.org/wiki/Capital_of_Indonesia)
+2. 2024–present: Strategic reorganisation and global ambitions On 8 January 2024, AirAsia X signed a non-binding agreement with Capital A to fully acquire AirAsia Bhd and AirAsia Aviation Group Limited (AAAGL), which oversees AirAsia’s affiliates outside Malaysia.
+   > "2024–present: Strategic reorganisation and global ambitions On 8 January 2024, AirAsia X signed a non-binding agreement with Capital A to fully acquire AirAsia Bhd and AirAsia Aviation Group Limited (AAAGL), which oversees AirAsia’s affiliates outside Malaysia." (https://en.wikipedia.org/wiki/AirAsia)
+3. The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is Jakarta, one of the oldest continuously inhabited cities in Southeast Asia.
+   > "The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is Jakarta, one of the oldest continuously inhabited cities in Southeast Asia." (https://en.wikipedia.org/wiki/Capital_of_Indonesia)
+4. Jakarta, previously known as Batavia, was the de facto capital of the Dutch East Indies.
+   > "Jakarta, previously known as Batavia, was the de facto capital of the Dutch East Indies." (https://en.wikipedia.org/wiki/Capital_of_Indonesia)
+5. Capital A, AirAsia's parent company, took significant steps to address its financial challenges after being classified under Practice Note 17 (PN17) by Bursa Malaysia, the Malaysian stock exchange, due to difficulties arising from the COVID-19 pandemic.
+   > "Capital A, AirAsia's parent company, took significant steps to address its financial challenges after being classified under Practice Note 17 (PN17) by Bursa Malaysia, the Malaysian stock exchange, due to difficulties arising from the COVID-19 pandemic." (https://en.wikipedia.org/wiki/AirAsia)
+6. AirAsia Group Berhad (MYX: 5238), operating as AirAsia, is a Malaysian multinational low-cost airline headquartered near Kuala Lumpur, Malaysia.
+   > "AirAsia Group Berhad (MYX: 5238), operating as AirAsia, is a Malaysian multinational low-cost airline headquartered near Kuala Lumpur, Malaysia." (https://en.wikipedia.org/wiki/AirAsia)
+7. Batik Air is an Indonesian scheduled airline headquartered at Soekarno–Hatta International Airport in Jakarta.
+   > "Batik Air is an Indonesian scheduled airline headquartered at Soekarno–Hatta International Airport in Jakarta." (https://en.wikipedia.org/wiki/Batik_Air)
+8. Established in 2012 as the full-service division of the Lion Air Group, Batik Air conducted its inaugural flight on May 3, 2013, connecting Jakarta with Manado and Yogyakarta.
+   > "Established in 2012 as the full-service division of the Lion Air Group, Batik Air conducted its inaugural flight on May 3, 2013, connecting Jakarta with Manado and Yogyakarta." (https://en.wikipedia.org/wiki/Batik_Air)
+Export gate: blocked until a human approves the run (run 90f2f4e34c3f).
+
+[omega] toolResults=1 model=buktibrief-scripted (no key)

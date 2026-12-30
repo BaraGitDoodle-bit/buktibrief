@@ -1,0 +1,10 @@
+$ python3 -m app.cli "What is the capital of Indonesia?" --stop-after retrieved
+interrupted after stage retrieved — checkpoint saved (run e09e175ed6c5)
+
+$ python3 -m app.cli --resume e09e175ed6c5
+run e09e175ed6c5 · stage: complete · resumed: True · drafter: extractive (no LLM key configured)
+premise: unverified — not enough source coverage to check premise
+sources: 2 · claims: 6 · supported: 6 · caught: 0
+
+✓ The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is Jakarta, one of the oldest continuously inhabited cities in Southeast Asia.
+  > "The capital of Indonesia, officially the capital of the Unitary State of the Republic of Indonesia (Indonesian: Ibukota Negara Kesatuan Republik Indonesia), is ..." [Capital of Indonesia] https://en.wikipedia.org/wiki/Capital_of_Indonesia
