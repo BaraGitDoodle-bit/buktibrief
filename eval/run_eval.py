@@ -4,7 +4,8 @@ Local mode (tonight, no keys): runs the full pipeline per question and scores
 - claim support rate: supported / total drafted claims
 - premise accuracy: traps must be flagged unverified, normal questions
   should not be flagged (heuristic, reported honestly either way)
-Hosted mode: if FI_API_KEY is set and ai-evaluation is installed, also runs
+Hosted mode: if FI_API_KEY + FI_SECRET_KEY are set and ai-evaluation is
+installed, also runs
 Future AGI faithfulness evaluation per brief. Scores are never faked: if the
 hosted eval cannot run, the report says so.
 """
@@ -22,8 +23,11 @@ HERE = Path(__file__).resolve().parent
 
 
 def hosted_faithfulness(brief) -> dict:
-    if not os.environ.get("FI_API_KEY"):
-        return {"status": "not_run", "reason": "FI_API_KEY not set"}
+    missing = [n for n in ("FI_API_KEY", "FI_SECRET_KEY")
+               if not os.environ.get(n)]
+    if missing:
+        return {"status": "not_run",
+                "reason": f"{' + '.join(missing)} not set"}
     try:
         from fi.evals import evaluate  # ai-evaluation
     except Exception:
