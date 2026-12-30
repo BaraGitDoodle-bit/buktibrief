@@ -163,3 +163,55 @@ class TestEntityPhraseNotRelation(unittest.TestCase):
         self.assertIsNone(_ordered_relation_ok(
             "Which planet is known as the Red Planet and why?",
             "red dwarfs and potentially habitable planets are common"))
+
+
+class TestCheckpointResume(unittest.TestCase):
+    """Track 01: judges stop the agent halfway; it must still finish."""
+
+    def test_stop_after_retrieval_then_resume_finishes(self):
+        from app.pipeline import resume_brief, run_brief
+        partial = run_brief("What is the capital of Indonesia?",
+                            sources=[JAKARTA], stop_after="retrieved")
+        self.assertEqual(partial.stage, "retrieved")
+        self.assertEqual(partial.status, "interrupted")
+        with self.assertRaises(PermissionError):
+            partial.export_markdown()
+        done = resume_brief(partial.run_id)
+        self.assertEqual(done.stage, "complete")
+        self.assertTrue(done.resumed)
+        self.assertGreater(len(done.supported), 0)
+        # verifier gate intact after resume: export still needs approval
+        with self.assertRaises(PermissionError):
+            done.export_markdown()
+        done.status = "approved"
+        self.assertIn("Verified claims", done.export_markdown())
+
+    def test_stop_after_drafted_resume_verifies(self):
+        from app.pipeline import resume_brief, run_brief
+        partial = run_brief("What is the capital of Indonesia?",
+                            sources=[JAKARTA], stop_after="drafted")
+        self.assertEqual(partial.stage, "drafted")
+        self.assertTrue(all(c.verdict is None for c in partial.claims))
+        done = resume_brief(partial.run_id)
+        self.assertTrue(all(c.verdict is not None for c in done.claims))
+
+    def test_resume_unknown_run_raises(self):
+        from app.pipeline import resume_brief
+        with self.assertRaises(FileNotFoundError):
+            resume_brief("doesnotexist")
+
+
+class TestConfigStatus(unittest.TestCase):
+    def test_both_fi_keys_required_names_only(self):
+        import os
+        from unittest.mock import patch
+        from app.tracing import config_status, missing_required
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(missing_required(),
+                             ["FI_API_KEY", "FI_SECRET_KEY"])
+        with patch.dict(os.environ, {"FI_API_KEY": "x"}, clear=True):
+            self.assertEqual(missing_required(), ["FI_SECRET_KEY"])
+            status = config_status()
+            self.assertTrue(status["FI_API_KEY"])
+            self.assertFalse(status["FI_SECRET_KEY"])
+            self.assertNotIn("x", str(status.values()))
