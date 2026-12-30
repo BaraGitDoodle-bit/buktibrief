@@ -5,3 +5,6 @@ runs/*.json
 .env.*
 *.key
 .keys/
+node_modules/
+omega/node_modules/
+runs/*.checkpoint.json

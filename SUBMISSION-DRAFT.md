@@ -1,7 +1,11 @@
 # BuktiBrief — Future AGI Hacks submission draft
 
-- **Track:** 05 — Research & knowledge work ("find, check, explain
-  information people can trust")
+- **Problem statement:** 05 — Research & knowledge work ("find, check,
+  explain information people can trust")
+- **Track:** 01 — Best agent for a real job ($500, "Use Omega"; official
+  ideas include "Research a topic and check every source"), plus overall.
+  Prize pool $5,000 = $1,500 overall + $1,000 runner-up + 5 x $500 tracks.
+  (Track 05 is Best RL environment — not this project.)
 - **Team:** The Android AI Architect (solo) — Nur Toha Mubarak, Indonesia
 - **Deadline:** 7 Jan 2027 23:59 IST, via Geek Room Spaces dashboard
 
@@ -47,10 +51,19 @@ instead of smoothing it over.
 - Verifier: token containment + number + negation checks (heuristic);
   premise check with stem/synonym matching, adjacent-sentence evidence,
   distinctive-term and ordered-relation checks
-- Future AGI: traceAI tracing hooks (`app/tracing.py`, activate with
-  `FI_API_KEY` + `FI_SECRET_KEY`) and `ai-evaluation` faithfulness eval
-  path in `eval/run_eval.py` — both honest no-ops until keys are set,
-  never faked
+- Future AGI Omega: agent defined and run via `@future-agi/omega-core`
+  1.17.0 (`omega/agent.mjs`, tool `research_brief`); scripted router
+  without a model key (labelled in output), vendor model via
+  `OMEGA_MODEL`. Verified live 30 Dec 2026 incl. trap question
+  (`evidence/omega-trap-run.txt`)
+- Future AGI traceAI/evals: tracing hooks (`app/tracing.py`, activate
+  with `FI_API_KEY` + `FI_SECRET_KEY`) and `ai-evaluation` faithfulness
+  eval path in `eval/run_eval.py` — honest no-ops until keys are set,
+  never faked. FAQ requires every submission to use Future AGI to
+  evaluate/guard/observe; Omega is the guard/orchestration layer now,
+  trace + hosted eval screenshots pending keys (~2 Jan)
+- Resilience: pipeline checkpoints after every stage; a run stopped
+  halfway resumes and finishes (`--stop-after` / `--resume`, tested)
 - Demo UI: stdlib HTTP server + static page
 
 ## Eval evidence (local heuristic, 20 questions: 12 normal, 8 traps)
@@ -64,7 +77,7 @@ construction — labelled, not hidden).
 
 ## Links (placeholders until published)
 
-- Public repo: TODO (parent lane — GitHub)
+- Public repo: https://github.com/BaraGitDoodle-bit/buktibrief
 - Live demo: TODO
 - Demo video (2–3 min): TODO
 
@@ -83,3 +96,10 @@ construction — labelled, not hidden).
 Extractive claims are quoted sentences until an LLM key is configured; the
 premise check is a heuristic, not entailment; DuckDuckGo snippets are
 short sources labelled by origin. AI-assisted development, disclosed.
+
+## Declarations
+
+Built during the hackathon (30 Dec 2026); nothing built before 15 Dec
+2026 is included. AI-assisted development, disclosed. Solo entry from
+Indonesia. No hard-coded eval answers; judges' unseen inputs run the
+same live pipeline.

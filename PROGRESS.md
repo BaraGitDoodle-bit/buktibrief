@@ -88,3 +88,29 @@ Tests 10/10 → **17/17**. Detail in `eval/report.md`.
   (public files only; tests verified from the copy; no secrets/.env).
 - Tracing still honest no-op until FI_API_KEY + FI_SECRET_KEY arrive via
   secure route. No public repo created here (parent lane).
+
+## 30 Dec 2026 — track labelling correction + Omega + resume (Kaito audit)
+
+Kaito's audit caught a real labelling error, verified against the
+official Spaces page: problem statements (6) are separate from tracks
+(5). BuktiBrief is **Problem 05 Research & knowledge work** entered in
+**Track 01 Best agent for a real job** ($500, "Use Omega", ideas include
+"Research a topic and check every source"); Track 05 is Best RL
+environment. README/SUBMISSION-DRAFT corrected; every "Track 05
+Research" claim removed.
+
+- Omega integrated genuinely: `omega/agent.mjs` defines BuktiBrief with
+  `agent()` + tool `research_brief`, run via `runAgent`
+  (@future-agi/omega-core 1.17.0, Node 24). No model key: Omega
+  `scriptedModel` deterministic router, labelled in output; vendor model
+  via `OMEGA_MODEL`. Verified live: normal question 6/6 supported,
+  trap question premise flagged unverified
+  (`evidence/omega-trap-run.txt`).
+- Checkpoint/resume for the Track 01 stop-halfway test: pipeline
+  persists state after retrieval/premise/draft stages; `--stop-after`
+  simulates the stop, `--resume RUN_ID` finishes with verifier +
+  approval gates intact. Tested.
+- FI_SECRET_KEY wired: tracing + hosted eval now require both
+  FI_API_KEY and FI_SECRET_KEY per official docs; `--check-config`
+  reports present env names only. Still honest no-op without keys.
+- Tests 17 -> 21, all green.
